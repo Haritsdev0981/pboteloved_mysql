@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.teloved.controller.AdminDashboardController"
+            style="-fx-background-color:#1a1a2e;">
+
+    <top>
+        <VBox style="-fx-background-color:#16213e;-fx-border-color:transparent transparent #2a2a4e transparent;-fx-border-width:0 0 1 0;">
+            <HBox spacing="12" alignment="CENTER_LEFT"
+                  style="-fx-padding:12 20 12 20;">
+                <Label text="TELOVED"
+                       style="-fx-font-family:'Courier New';-fx-font-size:22;-fx-font-weight:bold;-fx-text-fill:#4CAF50;"/>
+                <Label fx:id="welcomeLabel" text="Admin Panel"
+                       style="-fx-font-size:14;-fx-text-fill:#cccccc;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="ADMIN"
+                       style="-fx-background-color:#c0392b;-fx-text-fill:white;-fx-background-radius:6;-fx-padding:3 10 3 10;-fx-font-size:11;-fx-font-weight:bold;"/>
+                <Button text="Keluar" onAction="#handleLogout"
+                        style="-fx-background-color:#c0392b;-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;-fx-padding:6 14 6 14;"/>
+            </HBox>
+            <!-- Stats row -->
+            <HBox spacing="16" style="-fx-padding:0 20 12 20;">
+                <VBox alignment="CENTER"
+                      style="-fx-background-color:#0f3460;-fx-background-radius:10;-fx-padding:10 20 10 20;">
+                    <Label fx:id="statProducts" text="0"
+                           style="-fx-font-size:24;-fx-font-weight:bold;-fx-text-fill:#4CAF50;"/>
+                    <Label text="Produk Aktif"
+                           style="-fx-font-size:11;-fx-text-fill:#aaaaaa;"/>
+                </VBox>
+                <VBox alignment="CENTER"
+                      style="-fx-background-color:#0f3460;-fx-background-radius:10;-fx-padding:10 20 10 20;">
+                    <Label fx:id="statUsers" text="0"
+                           style="-fx-font-size:24;-fx-font-weight:bold;-fx-text-fill:#2196F3;"/>
+                    <Label text="User Aktif"
+                           style="-fx-font-size:11;-fx-text-fill:#aaaaaa;"/>
+                </VBox>
+                <VBox alignment="CENTER"
+                      style="-fx-background-color:#0f3460;-fx-background-radius:10;-fx-padding:10 20 10 20;">
+                    <Label fx:id="statReports" text="0"
+                           style="-fx-font-size:24;-fx-font-weight:bold;-fx-text-fill:#FF9800;"/>
+                    <Label text="Total Laporan"
+                           style="-fx-font-size:11;-fx-text-fill:#aaaaaa;"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color:#1a1a2e;">
+
+            <!-- TAB 1: LAPORAN -->
+            <Tab text="Manajemen Laporan">
+                <VBox spacing="12">
+                    <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <Label text="Semua Laporan Produk"
+                               style="-fx-font-size:20;-fx-font-weight:bold;-fx-text-fill:white;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Filter:" style="-fx-text-fill:#cccccc;"/>
+                        <ComboBox fx:id="reportFilter" onAction="#handleFilterChange"
+                                  prefWidth="160"
+                                  style="-fx-background-color:#0f3460;"/>
+                    </HBox>
+                    <TableView fx:id="reportsTable" VBox.vgrow="ALWAYS"
+                               style="-fx-background-color:#16213e;"
+                              >
+                        <columns>
+                            <TableColumn fx:id="colRId"     text="ID Laporan" prefWidth="100"/>
+                            <TableColumn fx:id="colRProd"   text="Produk"     prefWidth="90"/>
+                            <TableColumn fx:id="colRBuyer"  text="Buyer"      prefWidth="90"/>
+                            <TableColumn fx:id="colRReason" text="Alasan"     prefWidth="160"/>
+                            <TableColumn fx:id="colRStatus" text="Status"     prefWidth="130"/>
+                            <TableColumn fx:id="colRDate"   text="Tanggal"    prefWidth="120"/>
+                            <TableColumn fx:id="colRAksi"   text="Tindakan"   prefWidth="180"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 2: USERS -->
+            <Tab text="Manajemen User">
+                <VBox spacing="12">
+                    <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
+                    <Label text="Semua User"
+                           style="-fx-font-size:20;-fx-font-weight:bold;-fx-text-fill:white;"/>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS"
+                               style="-fx-background-color:#16213e;"
+                              >
+                        <columns>
+                            <TableColumn fx:id="colUId"     text="User ID" prefWidth="100"/>
+                            <TableColumn fx:id="colUName"   text="Nama"    prefWidth="160"/>
+                            <TableColumn fx:id="colUEmail"  text="Email"   prefWidth="200"/>
+                            <TableColumn fx:id="colURole"   text="Role"    prefWidth="90"/>
+                            <TableColumn fx:id="colUStatus" text="Status"  prefWidth="100"/>
+                            <TableColumn fx:id="colUAksi"   text="Aksi"    prefWidth="160"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- TAB 3: PRODUCTS -->
+            <Tab text="Semua Produk">
+                <VBox spacing="12">
+                    <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
+                    <Label text="Moderasi Produk"
+                           style="-fx-font-size:20;-fx-font-weight:bold;-fx-text-fill:white;"/>
+                    <TableView fx:id="productsTable" VBox.vgrow="ALWAYS"
+                               style="-fx-background-color:#16213e;"
+                              >
+                        <columns>
+                            <TableColumn fx:id="colPId"     text="ID"       prefWidth="80"/>
+                            <TableColumn fx:id="colPName"   text="Nama"     prefWidth="180"/>
+                            <TableColumn fx:id="colPSeller" text="Seller"   prefWidth="90"/>
+                            <TableColumn fx:id="colPCat"    text="Kategori" prefWidth="100"/>
+                            <TableColumn fx:id="colPPrice"  text="Harga"    prefWidth="110"/>
+                            <TableColumn fx:id="colPStatus" text="Status"   prefWidth="90"/>
+                            <TableColumn fx:id="colPAksi"   text="Moderasi" prefWidth="90"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

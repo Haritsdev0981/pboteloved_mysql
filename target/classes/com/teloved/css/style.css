@@ -1,0 +1,95 @@
+/* TELOVED Global CSS */
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.tab-pane .tab-header-area .tab {
+    -fx-background-color: #16213e;
+    -fx-text-fill: #aaaaaa;
+    -fx-font-size: 13px;
+    -fx-padding: 8 14;
+}
+.tab-pane .tab-header-area .tab .tab-label {
+    -fx-text-fill: white;
+}
+.tab-pane .tab-header-area .tab:selected {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #4CAF50;
+}
+.tab-pane .tab-header-area .tab:selected .tab-label {
+    -fx-text-fill: #4CAF50;
+}
+.tab-pane .tab-content-area {
+    -fx-background-color: #1a1a2e;
+}
+
+.table-view {
+    -fx-background-color: #16213e;
+    -fx-border-color: #2a2a4e;
+    -fx-text-fill: white;
+}
+.table-view .column-header {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.table-row-cell {
+    -fx-background-color: #16213e;
+    -fx-text-fill: #cccccc;
+}
+.table-row-cell:selected {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: white;
+}
+.table-row-cell:odd {
+    -fx-background-color: #1a2540;
+}
+
+.scroll-bar {
+    -fx-background-color: #16213e;
+}
+.scroll-bar .thumb {
+    -fx-background-color: #0f3460;
+    -fx-background-radius: 4;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: white;
+}
+.combo-box-popup .list-view {
+    -fx-background-color: #0f3460;
+}
+.combo-box-popup .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: #0f3460;
+}
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #16213e;
+}
+
+.table-cell {
+    -fx-text-fill: white;
+}
+.table-row-cell .table-cell {
+    -fx-text-fill: white;
+}
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+.table-row-cell:odd .table-cell {
+    -fx-text-fill: #eeeeee;
+}
+ 
+/* Column header text putih dan bold */
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+ 
+/* Fix: teks label di dalam VBox di FXML (halaman dashboard) */
+.label {
+    -fx-text-fill: white;
+}
+ 

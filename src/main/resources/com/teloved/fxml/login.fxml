@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.teloved.controller.LoginController"
+           style="-fx-background-color: #1a1a2e;">
+
+    <VBox alignment="CENTER" maxWidth="440" spacing="0"
+          style="-fx-background-color:#16213e;-fx-background-radius:16;-fx-padding:40 50 40 50;-fx-effect:dropshadow(gaussian,rgba(0,0,0,.5),20,0,0,4);">
+
+        <Label text="TELOVED"
+               style="-fx-font-family:'Courier New';-fx-font-size:42;-fx-font-weight:bold;-fx-text-fill:#4CAF50;"/>
+        <Label text="Marketplace Preloved Mahasiswa"
+               style="-fx-font-size:14;-fx-text-fill:#aaaaaa;"/>
+
+        <Separator>
+            <VBox.margin><Insets top="8" bottom="8"/></VBox.margin>
+        </Separator>
+
+        <Label text="Email"
+               style="-fx-text-fill:white;-fx-font-size:13;">
+            <VBox.margin><Insets top="4"/></VBox.margin>
+        </Label>
+        <TextField fx:id="emailField" text="buyer@teloved.com"
+                   style="-fx-background-color:#0f3460;-fx-text-fill:white;-fx-prompt-text-fill:#888;-fx-background-radius:8;-fx-padding:8 12;-fx-font-size:13;-fx-pref-height:40;"/>
+
+        <Label text="Password"
+               style="-fx-text-fill:white;-fx-font-size:13;">
+            <VBox.margin><Insets top="10"/></VBox.margin>
+        </Label>
+        <PasswordField fx:id="passwordField" text="buyer123"
+                       onAction="#handleLogin"
+                       style="-fx-background-color:#0f3460;-fx-text-fill:white;-fx-prompt-text-fill:#888;-fx-background-radius:8;-fx-padding:8 12;-fx-font-size:13;-fx-pref-height:40;"/>
+
+        <Label fx:id="errorLabel" text=""
+               style="-fx-text-fill:#FF5252;-fx-font-size:12;">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+        </Label>
+
+        <Button text="MASUK" onAction="#handleLogin"
+                style="-fx-background-color:#4CAF50;-fx-text-fill:white;-fx-font-weight:bold;-fx-font-size:15;-fx-background-radius:8;-fx-cursor:hand;-fx-pref-width:340;-fx-pref-height:44;">
+            <VBox.margin><Insets top="10"/></VBox.margin>
+        </Button>
+
+        <Hyperlink text="Belum punya akun? Daftar di sini" onAction="#goToRegister"
+                   style="-fx-text-fill:#4CAF50;-fx-border-width:0;">
+            <VBox.margin><Insets top="4"/></VBox.margin>
+        </Hyperlink>
+
+        <Separator>
+            <VBox.margin><Insets top="8" bottom="4"/></VBox.margin>
+        </Separator>
+
+        <Label text="Demo: buyer@teloved.com | seller@teloved.com | admin@teloved.com"
+               style="-fx-font-size:10;-fx-text-fill:#555577;-fx-wrap-text:true;" maxWidth="340"/>
+        <Label text="Password: [role]123  (contoh: buyer123)"
+               style="-fx-font-size:10;-fx-text-fill:#555577;"/>
+    </VBox>
+</StackPane>
