@@ -5,15 +5,8 @@ import com.teloved.util.DatabaseConnection;
 import java.sql.*;
 import java.util.*;
 
-/**
- * Modul 1 - CRUD User (Clarissa Gita Maharani)
- * Menggunakan MySQL via JDBC
- */
 public class UserService implements CrudService<User, String> {
 
-    // ---------------------------------------------------------------
-    // Helper: ResultSet -> User object (Buyer / Seller / Admin)
-    // ---------------------------------------------------------------
     private User mapRow(ResultSet rs) throws SQLException {
         String id     = rs.getString("user_id");
         String name   = rs.getString("name");
@@ -44,12 +37,8 @@ public class UserService implements CrudService<User, String> {
         return user;
     }
 
-    // ---------------------------------------------------------------
-    // CREATE
-    // ---------------------------------------------------------------
     @Override
     public User create(User user) {
-        // Cek email duplikat
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(
                 "SELECT COUNT(*) FROM users WHERE email = ?")) {
@@ -112,9 +101,6 @@ public class UserService implements CrudService<User, String> {
         }
     }
 
-    // ---------------------------------------------------------------
-    // READ
-    // ---------------------------------------------------------------
     @Override
     public List<User> findAll() {
         List<User> list = new ArrayList<>();
@@ -171,9 +157,6 @@ public class UserService implements CrudService<User, String> {
         return list;
     }
 
-    // ---------------------------------------------------------------
-    // UPDATE
-    // ---------------------------------------------------------------
     @Override
     public User update(User updated) {
         String sql = "UPDATE users SET name=?, email=?, no_telp=?, alamat=?, nama_toko=?" +
@@ -201,9 +184,6 @@ public class UserService implements CrudService<User, String> {
         }
     }
 
-    // ---------------------------------------------------------------
-    // DELETE (soft delete)
-    // ---------------------------------------------------------------
     @Override
     public boolean delete(String id) {
         return setStatus(id, "DELETED");

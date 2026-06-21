@@ -27,7 +27,6 @@
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color:#1a1a2e;">
 
-            <!-- TAB 1: PRODUK SAYA -->
             <Tab text="Produk Saya">
                 <VBox spacing="12">
                     <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
@@ -49,7 +48,6 @@
                 </VBox>
             </Tab>
 
-            <!-- TAB 2: TAMBAH / EDIT PRODUK -->
             <Tab text="Tambah / Edit Produk">
                 <ScrollPane fitToWidth="true"
                             style="-fx-background:#1a1a2e;-fx-background-color:#1a1a2e;">
@@ -105,7 +103,6 @@
                 </ScrollPane>
             </Tab>
 
-            <!-- TAB 3: KATALOG -->
             <Tab text="Katalog">
                 <VBox spacing="12">
                     <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
@@ -127,7 +124,6 @@
                 </VBox>
             </Tab>
 
-            <!-- TAB 4: PROFIL -->
             <Tab text="Profil">
                 <ScrollPane fitToWidth="true"
                             style="-fx-background:#1a1a2e;-fx-background-color:#1a1a2e;">

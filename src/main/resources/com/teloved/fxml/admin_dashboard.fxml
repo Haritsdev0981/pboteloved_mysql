@@ -22,7 +22,6 @@
                 <Button text="Keluar" onAction="#handleLogout"
                         style="-fx-background-color:#c0392b;-fx-text-fill:white;-fx-background-radius:6;-fx-cursor:hand;-fx-padding:6 14 6 14;"/>
             </HBox>
-            <!-- Stats row -->
             <HBox spacing="16" style="-fx-padding:0 20 12 20;">
                 <VBox alignment="CENTER"
                       style="-fx-background-color:#0f3460;-fx-background-radius:10;-fx-padding:10 20 10 20;">
@@ -51,8 +50,6 @@
 
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE" style="-fx-background-color:#1a1a2e;">
-
-            <!-- TAB 1: LAPORAN -->
             <Tab text="Manajemen Laporan">
                 <VBox spacing="12">
                     <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
@@ -81,7 +78,6 @@
                 </VBox>
             </Tab>
 
-            <!-- TAB 2: USERS -->
             <Tab text="Manajemen User">
                 <VBox spacing="12">
                     <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>
@@ -102,7 +98,6 @@
                 </VBox>
             </Tab>
 
-            <!-- TAB 3: PRODUCTS -->
             <Tab text="Semua Produk">
                 <VBox spacing="12">
                     <VBox.margin><Insets top="20" right="20" bottom="20" left="20"/></VBox.margin>

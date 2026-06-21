@@ -9,11 +9,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
 
-/**
- * TELOVED - Main Application Entry Point
- * Kelompok 5 | Telkom University
- * JavaFX 21.0.2 + MySQL via JDBC
- */
 public class App extends Application {
 
     private static Scene scene;
@@ -30,7 +25,6 @@ public class App extends Application {
         stage.setMinWidth(900);
         stage.setMinHeight(600);
 
-        // Test koneksi DB sebelum memulai
         if (!DatabaseConnection.testConnection()) {
             showDBError();
             return;
@@ -43,7 +37,6 @@ public class App extends Application {
         stage.show();
     }
 
-    /** Navigasi ke FXML tertentu */
     public static void navigateTo(String fxmlName) throws IOException {
         scene.setRoot(loadFXML(fxmlName));
     }
@@ -80,7 +73,6 @@ public class App extends Application {
 
     @Override
     public void stop() {
-        // Tutup koneksi MySQL saat aplikasi ditutup
         SessionManager.logout();
         DatabaseConnection.closeConnection();
     }

@@ -5,10 +5,6 @@ import com.teloved.util.DatabaseConnection;
 import java.sql.*;
 import java.util.*;
 
-/**
- * Modul 3 - CRUD Product Report (Aurellia Novitri Putri Rianto)
- * Menggunakan MySQL via JDBC
- */
 public class ProductReportService implements CrudService<ProductReport, String> {
 
     private ProductReport mapRow(ResultSet rs) throws SQLException {
@@ -35,12 +31,8 @@ public class ProductReportService implements CrudService<ProductReport, String> 
         }
     }
 
-    // ---------------------------------------------------------------
-    // CREATE
-    // ---------------------------------------------------------------
     @Override
     public ProductReport create(ProductReport r) {
-        // Cek duplikasi: buyer tidak boleh lapor produk yang sama dua kali saat MENUNGGU
         String checkSql = "SELECT COUNT(*) FROM product_reports WHERE product_id=? AND buyer_id=? AND status='MENUNGGU'";
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(checkSql)) {
@@ -79,9 +71,6 @@ public class ProductReportService implements CrudService<ProductReport, String> 
         return create(r);
     }
 
-    // ---------------------------------------------------------------
-    // READ
-    // ---------------------------------------------------------------
     @Override
     public List<ProductReport> findAll() {
         List<ProductReport> list = new ArrayList<>();
@@ -138,12 +127,8 @@ public class ProductReportService implements CrudService<ProductReport, String> 
         return list;
     }
 
-    // ---------------------------------------------------------------
-    // UPDATE
-    // ---------------------------------------------------------------
     @Override
     public ProductReport update(ProductReport updated) {
-        // Pastikan hanya bisa edit jika status MENUNGGU
         findById(updated.getReportId()).ifPresent(r -> {
             if (r.getStatus() != ProductReport.ReportStatus.MENUNGGU)
                 throw new IllegalStateException("Laporan sudah diproses, tidak bisa diedit.");
@@ -173,9 +158,6 @@ public class ProductReportService implements CrudService<ProductReport, String> 
         }
     }
 
-    // ---------------------------------------------------------------
-    // DELETE
-    // ---------------------------------------------------------------
     @Override
     public boolean delete(String id) {
         findById(id).ifPresent(r -> {

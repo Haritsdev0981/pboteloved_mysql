@@ -17,22 +17,15 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.io.File;
 
-/**
- * Controller untuk buyer_dashboard.fxml
- * Buyer: lihat katalog, laporkan produk, kelola laporan sendiri
- */
 public class BuyerDashboardController {
 
-    // ---- Header ----
     @FXML private Label welcomeLabel;
     @FXML private Label roleLabel;
 
-    // ---- Catalog tab ----
     @FXML private TextField        searchField;
     @FXML private ComboBox<String> categoryFilter;
     @FXML private FlowPane         productGrid;
 
-    // ---- My Reports tab ----
     @FXML private TableView<ProductReport>         reportsTable;
     @FXML private TableColumn<ProductReport,String> colRptId;
     @FXML private TableColumn<ProductReport,String> colRptProd;
@@ -41,7 +34,6 @@ public class BuyerDashboardController {
     @FXML private TableColumn<ProductReport,String> colRptDate;
     @FXML private TableColumn<ProductReport,String> colRptAksi;
 
-    // ---- Profile tab ----
     @FXML private TextField profileName;
     @FXML private TextField profileEmail;
     @FXML private TextField profileTelp;
@@ -60,7 +52,6 @@ public class BuyerDashboardController {
         welcomeLabel.setText("Selamat datang, " + currentUser.getName() + "! 👋");
         roleLabel.setText("Role: BUYER");
 
-        // Category filter
         categoryFilter.getItems().addAll("Semua","Elektronik","Fashion","Buku","Perabot","Olahraga","Lainnya");
         categoryFilter.setValue("Semua");
 
@@ -70,7 +61,6 @@ public class BuyerDashboardController {
         loadProfile();
     }
 
-    // ===================== CATALOG =====================
     private void loadCatalog(List<Product> products) {
         productGrid.getChildren().clear();
         if (products.isEmpty()) {
@@ -188,7 +178,6 @@ public class BuyerDashboardController {
         });
     }
 
-    // ===================== REPORTS =====================
     private void setupReportsTable() {
         reportsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colRptId.setCellValueFactory(    d -> new SimpleStringProperty(d.getValue().getReportId()));
@@ -266,7 +255,6 @@ public class BuyerDashboardController {
         });
     }
 
-    // ===================== PROFILE =====================
     private void loadProfile() {
         profileName.setText(currentUser.getName());
         profileEmail.setText(currentUser.getEmail());
@@ -315,7 +303,6 @@ public class BuyerDashboardController {
         try { App.navigateTo("login"); } catch (Exception ignored) {}
     }
 
-    // ---- Helpers ----
     private Button btn(String text, String color) {
         Button b = new Button(text);
         b.setStyle("-fx-background-color:" + color + ";-fx-text-fill:white;" +

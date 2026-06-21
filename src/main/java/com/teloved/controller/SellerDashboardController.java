@@ -24,16 +24,12 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 
-/**
- * Controller untuk seller_dashboard.fxml
- * Seller: CRUD Product + lihat katalog + profil
- */
+
 public class SellerDashboardController {
 
     @FXML
     private Label welcomeLabel;
 
-    // ---- My Products tab ----
     @FXML
     private TableView<Product> productsTable;
     @FXML
@@ -51,7 +47,6 @@ public class SellerDashboardController {
     @FXML
     private TableColumn<Product, String> colPrdAksi;
 
-    // ---- Add/Edit Product form ----
     @FXML
     private TextField formName;
     @FXML
@@ -71,13 +66,11 @@ public class SellerDashboardController {
     @FXML
     private Button formSaveBtn;
 
-    // ---- Catalog tab ----
     @FXML
     private FlowPane catalogGrid;
     @FXML
     private TextField catalogSearch;
 
-    // ---- Profile tab ----
     @FXML
     private TextField profileName;
     @FXML
@@ -94,7 +87,7 @@ public class SellerDashboardController {
     private final ProductService productSvc = new ProductService();
     private final UserService userSvc = new UserService();
     private User currentUser;
-    private Product editingProduct = null; // null = create mode
+    private Product editingProduct = null;
     private String selectedImagePath = null;
 
     @FXML
@@ -112,7 +105,6 @@ public class SellerDashboardController {
         resetForm();
     }
 
-    // ======================== PRODUCTS TABLE ========================
     private void setupProductsTable() {
         productsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colPrdId.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getProductId()));
@@ -157,7 +149,6 @@ public class SellerDashboardController {
         });
     }
 
-    // ======================== FORM ========================
     private void loadIntoForm(Product p) {
         editingProduct = p;
         formName.setText(p.getProductName());
@@ -190,7 +181,6 @@ public class SellerDashboardController {
         File file = fileChooser.showOpenDialog(App.getStage());
         if (file != null) {
             try {
-                // Salin file ke folder uploads/ di dalam project
                 Path uploadsDir = Paths.get("uploads");
                 Files.createDirectories(uploadsDir);
                 Path dest = uploadsDir.resolve(file.getName());
@@ -198,7 +188,6 @@ public class SellerDashboardController {
 
                 selectedImagePath = dest.toString();
 
-                // Tampilkan preview
                 formImagePreview.setImage(new Image(dest.toUri().toString()));
                 formImageLabel.setText(file.getName());
 
@@ -271,7 +260,6 @@ public class SellerDashboardController {
         }
     }
 
-    // ======================== CATALOG ========================
     private void loadCatalog() {
         loadCatalogWith(productSvc.findAllAktif());
     }
@@ -310,7 +298,6 @@ public class SellerDashboardController {
         return card;
     }
 
-    // ======================== PROFILE ========================
     private void loadProfile() {
         profileName.setText(currentUser.getName());
         profileEmail.setText(currentUser.getEmail());

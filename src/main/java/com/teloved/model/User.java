@@ -2,7 +2,6 @@ package com.teloved.model;
 
 import java.io.Serializable;
 
-/** Abstract superclass - Encapsulation + Inheritance */
 public abstract class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -12,7 +11,7 @@ public abstract class User implements Serializable {
     private String password;
     private String noTelp;
     private String alamat;
-    private String statusAkun; // ACTIVE, SUSPENDED, DELETED
+    private String statusAkun;
 
     public User(String userId, String name, String email, String password) {
         this.userId     = userId;
@@ -24,7 +23,7 @@ public abstract class User implements Serializable {
         this.alamat     = "";
     }
 
-    public abstract String getRole(); // Polymorphism
+    public abstract String getRole();
 
     public String getUserId()    { return userId; }
     public String getName()      { return name; }

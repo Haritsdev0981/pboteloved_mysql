@@ -7,9 +7,6 @@ import com.teloved.util.SessionManager;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-/**
- * Controller untuk login.fxml
- */
 public class LoginController {
 
     @FXML private TextField     emailField;
@@ -22,7 +19,6 @@ public class LoginController {
     @FXML
     public void initialize() {
         errorLabel.setText("");
-        // Hint default untuk demo
         emailField.setPromptText("buyer@teloved.com / seller@teloved.com / admin@teloved.com");
         passwordField.setPromptText("[role]123  contoh: buyer123");
     }

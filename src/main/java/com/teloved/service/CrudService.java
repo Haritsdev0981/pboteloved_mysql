@@ -3,7 +3,6 @@ package com.teloved.service;
 import java.util.List;
 import java.util.Optional;
 
-/** Interface generik CRUD - implementasi Interface OOP */
 public interface CrudService<T, ID> {
     T create(T entity);
     List<T> findAll();

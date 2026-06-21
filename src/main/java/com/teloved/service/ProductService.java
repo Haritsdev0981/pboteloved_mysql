@@ -5,10 +5,6 @@ import com.teloved.util.DatabaseConnection;
 import java.sql.*;
 import java.util.*;
 
-/**
- * Modul 2 - CRUD Product (Harits)
- * Menggunakan MySQL via JDBC
- */
 public class ProductService implements CrudService<Product, String> {
 
     private Product mapRow(ResultSet rs) throws SQLException {
@@ -23,7 +19,6 @@ public class ProductService implements CrudService<Product, String> {
         );
         p.setStatus(Product.Status.valueOf(rs.getString("status")));
         p.setImage(rs.getString("image") != null ? rs.getString("image") : "");
-        // createdAt sudah dihandle konstruktor, tapi kita override dari DB
         return p;
     }
 
@@ -39,9 +34,6 @@ public class ProductService implements CrudService<Product, String> {
         }
     }
 
-    // ---------------------------------------------------------------
-    // CREATE
-    // ---------------------------------------------------------------
     @Override
     public Product create(Product p) {
         if (p.getProductName() == null || p.getProductName().isBlank())
@@ -76,9 +68,6 @@ public class ProductService implements CrudService<Product, String> {
         return create(p);
     }
 
-    // ---------------------------------------------------------------
-    // READ
-    // ---------------------------------------------------------------
     @Override
     public List<Product> findAll() {
         List<Product> list = new ArrayList<>();
@@ -165,9 +154,6 @@ public class ProductService implements CrudService<Product, String> {
         return list;
     }
 
-    // ---------------------------------------------------------------
-    // UPDATE
-    // ---------------------------------------------------------------
     @Override
     public Product update(Product p) {
         String sql = "UPDATE products SET product_name=?, price=?, description=?, " +
@@ -188,9 +174,6 @@ public class ProductService implements CrudService<Product, String> {
         }
     }
 
-    // ---------------------------------------------------------------
-    // DELETE (soft delete)
-    // ---------------------------------------------------------------
     @Override
     public boolean delete(String id) {
         return setStatus(id, "DIHAPUS");

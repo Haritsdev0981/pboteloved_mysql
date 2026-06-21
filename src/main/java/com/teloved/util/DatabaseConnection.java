@@ -4,21 +4,13 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * DatabaseConnection - Singleton koneksi MySQL
- * Sesuaikan DB_USER, DB_PASS, DB_NAME dengan setup MySQL kamu
- */
 public class DatabaseConnection {
 
-    // ============================================================
-    //  KONFIGURASI - SESUAIKAN DENGAN MYSQL KAMU
-    // ============================================================
     private static final String DB_HOST = "localhost";
     private static final String DB_PORT = "3306";
     private static final String DB_NAME = "teloved_db";
     private static final String DB_USER = "root";
     private static final String DB_PASS = "";   
-    // ============================================================
 
     private static final String URL =
         "jdbc:mysql://" + DB_HOST + ":" + DB_PORT + "/" + DB_NAME

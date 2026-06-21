@@ -5,10 +5,6 @@ import com.teloved.util.DatabaseConnection;
 import java.sql.*;
 import java.util.*;
 
-/**
- * Modul 4 - CRUD Report Handling (Al Farezi Basir / Ares)
- * Menggunakan MySQL via JDBC
- */
 public class ReportHandlingService implements CrudService<ReportHandling, String> {
 
     private final ProductReportService reportSvc  = new ProductReportService();
@@ -36,9 +32,6 @@ public class ReportHandlingService implements CrudService<ReportHandling, String
         }
     }
 
-    // ---------------------------------------------------------------
-    // CREATE
-    // ---------------------------------------------------------------
     @Override
     public ReportHandling create(ReportHandling h) {
         String sql = "INSERT INTO report_handlings (handling_id, report_id, admin_id, action, catatan_penindakan) " +
@@ -55,10 +48,8 @@ public class ReportHandlingService implements CrudService<ReportHandling, String
             throw new RuntimeException("DB Error create handling: " + e.getMessage(), e);
         }
 
-        // Update status laporan -> SEDANG_DIPROSES
         reportSvc.updateStatus(h.getReportId(), ProductReport.ReportStatus.SEDANG_DIPROSES);
 
-        // Jika aksi HAPUS_PRODUK → tandai produk sebagai DILAPORKAN
         if (h.getAction() == ReportHandling.Action.HAPUS_PRODUK) {
             reportSvc.findById(h.getReportId()).ifPresent(r ->
                 productSvc.setStatus(r.getProductId(), "DILAPORKAN")
@@ -72,9 +63,6 @@ public class ReportHandlingService implements CrudService<ReportHandling, String
         return create(new ReportHandling(generateHandlingId(), reportId, adminId, action, catatan));
     }
 
-    // ---------------------------------------------------------------
-    // READ
-    // ---------------------------------------------------------------
     @Override
     public List<ReportHandling> findAll() {
         List<ReportHandling> list = new ArrayList<>();
@@ -117,9 +105,6 @@ public class ReportHandlingService implements CrudService<ReportHandling, String
         return list;
     }
 
-    // ---------------------------------------------------------------
-    // UPDATE
-    // ---------------------------------------------------------------
     @Override
     public ReportHandling update(ReportHandling updated) {
         String sql = "UPDATE report_handlings SET action=?, catatan_penindakan=? WHERE handling_id=?";
@@ -135,9 +120,6 @@ public class ReportHandlingService implements CrudService<ReportHandling, String
         }
     }
 
-    // ---------------------------------------------------------------
-    // DELETE / SELESAIKAN
-    // ---------------------------------------------------------------
     @Override
     public boolean delete(String id) {
         findById(id).ifPresent(h ->

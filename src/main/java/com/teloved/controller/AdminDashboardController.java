@@ -10,10 +10,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
-/**
- * Controller untuk admin_dashboard.fxml
- * Admin: kelola laporan, user, produk
- */
 public class AdminDashboardController {
 
     @FXML private Label welcomeLabel;
@@ -21,18 +17,15 @@ public class AdminDashboardController {
     @FXML private Label statUsers;
     @FXML private Label statReports;
 
-    // ---- Reports tab ----
     @FXML private TableView<ProductReport>         reportsTable;
     @FXML private TableColumn<ProductReport,String> colRId, colRProd, colRBuyer, colRReason, colRStatus, colRDate;
     @FXML private TableColumn<ProductReport,String> colRAksi;
     @FXML private ComboBox<String>                 reportFilter;
 
-    // ---- Users tab ----
     @FXML private TableView<User>         usersTable;
     @FXML private TableColumn<User,String> colUId, colUName, colUEmail, colURole, colUStatus;
     @FXML private TableColumn<User,String> colUAksi;
 
-    // ---- Products tab ----
     @FXML private TableView<Product>         productsTable;
     @FXML private TableColumn<Product,String> colPId, colPName, colPSeller, colPCat, colPPrice, colPStatus;
     @FXML private TableColumn<Product,String> colPAksi;
@@ -64,7 +57,6 @@ public class AdminDashboardController {
         statReports.setText(String.valueOf(reportSvc.countAll()));
     }
 
-    // ======================== REPORTS ========================
     private void setupReportsTable() {
         reportsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colRId.setCellValueFactory(    d -> new SimpleStringProperty(d.getValue().getReportId()));
@@ -146,7 +138,6 @@ public class AdminDashboardController {
         });
     }
 
-    // ======================== USERS ========================
     private void setupUsersTable() {
         usersTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colUId.setCellValueFactory(    d -> new SimpleStringProperty(d.getValue().getUserId()));
@@ -190,7 +181,6 @@ public class AdminDashboardController {
         updateStats();
     }
 
-    // ======================== PRODUCTS ========================
     private void setupProductsTable() {
         productsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         colPId.setCellValueFactory(    d -> new SimpleStringProperty(d.getValue().getProductId()));
