@@ -13,6 +13,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import java.util.List;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import java.io.File;
 
 /**
  * Controller untuk buyer_dashboard.fxml
@@ -86,6 +89,18 @@ public class BuyerDashboardController {
             "-fx-background-color: #16213e; -fx-background-radius: 12;" +
             "-fx-padding: 14; -fx-effect: dropshadow(gaussian,rgba(0,0,0,.3),8,0,0,2);"
         );
+
+        if (p.getImage() != null && !p.getImage().isBlank()) {
+        File imgFile = new File(p.getImage());
+        if (imgFile.exists()) {
+            ImageView iv = new ImageView(new Image(imgFile.toURI().toString()));
+            iv.setFitWidth(182);
+            iv.setFitHeight(120);
+            iv.setPreserveRatio(true);
+            iv.setStyle("-fx-background-radius: 8;");
+            card.getChildren().add(iv);
+        }
+    }
 
         Label name  = new Label(p.getProductName());
         name.setFont(Font.font("Segoe UI", FontWeight.BOLD, 13));

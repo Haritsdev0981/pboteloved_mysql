@@ -2,6 +2,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -77,9 +78,19 @@
                         <TextArea fx:id="formDesc" prefHeight="90"
                                   style="-fx-background-color:#0f3460;-fx-text-fill:dark;-fx-background-radius:8;-fx-padding:8 12 8 12;"/>
 
-                        <Label text="Foto (opsional)" style="-fx-text-fill:#cccccc;-fx-font-size:12;"/>
-                        <TextField fx:id="formImage"
-                                   style="-fx-background-color:#0f3460;-fx-text-fill:white;-fx-background-radius:8;-fx-padding:8 12 8 12;-fx-pref-height:38;"/>
+                        <Label text="Foto Produk (opsional)" style="-fx-text-fill:#cccccc;-fx-font-size:12;"/>
+<HBox spacing="10" alignment="CENTER_LEFT">
+    <ImageView fx:id="formImagePreview"
+               fitWidth="100" fitHeight="100"
+               preserveRatio="true"
+               style="-fx-background-color:#0f3460;"/>
+    <VBox spacing="6">
+        <Button text="Pilih Foto..." onAction="#handlePickImage"
+                style="-fx-background-color:#2196F3;-fx-text-fill:white;-fx-background-radius:8;-fx-cursor:hand;-fx-padding:8 16 8 16;"/>
+        <Label fx:id="formImageLabel" text="Belum ada foto dipilih"
+               style="-fx-text-fill:#888899;-fx-font-size:11;"/>
+    </VBox>
+</HBox>
 
                         <Label fx:id="formError" text=""
                                style="-fx-text-fill:#FF5252;-fx-font-size:12;"/>
